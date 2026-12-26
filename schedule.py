@@ -130,35 +130,55 @@ def update_schedule(schedules):
         print("해당 ID의 일정을 찾을 수 없습니다.")
         return
 
+    print("수정할 항목을 선택하세요.")
+    print("1. 제목")
+    print("2. 날짜")
+    print("3. 설명")
+
+    field_choice = input("선택: ").strip()
+
+    if field_choice not in ("1", "2", "3"):
+        print("잘못된 입력입니다.")
+        return
+
     # 기존 데이터 백업
     old_data = target.copy()
 
-    # 제목 수정
-    new_title = input("새로운 제목 (Enter: 유지): ").strip()
+    if field_choice == "1":
+        new_title = input("새로운 제목 (Enter: 취소): ").strip()
 
-    if new_title:
+        if not new_title:
+            print("수정을 취소했습니다.")
+            return
+
         target["title"] = new_title
 
-    # 날짜 수정
-    new_date = input("새로운 날짜 (Enter: 유지): ").strip()
+    elif field_choice == "2":
+        new_date = input("새로운 날짜 (Enter: 취소): ").strip()
 
-    if new_date:
+        if not new_date:
+            print("수정을 취소했습니다.")
+            return
+
         try:
             parsed_date = datetime.strptime(new_date, "%Y-%m-%d")
 
             if parsed_date.strftime("%Y-%m-%d") != new_date:
                 raise ValueError
 
-            target["date"] = new_date
-
         except ValueError:
             print("올바르지 않은 날짜입니다.")
             return
 
-    # 설명 수정
-    new_description = input("새로운 설명 (Enter: 유지): ").strip()
+        target["date"] = new_date
 
-    if new_description:
+    else:
+        new_description = input("새로운 설명 (Enter: 취소): ").strip()
+
+        if not new_description:
+            print("수정을 취소했습니다.")
+            return
+
         target["description"] = new_description
 
     # 저장
